@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class = "header">
+        <div class = "title">
+            <div class = "icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="36" width="36" fill = "rgb(246, 154, 42)"><path d="M12,8A3,3 0 0,0 15,5A3,3 0 0,0 12,2A3,3 0 0,0 9,5A3,3 0 0,0 12,8M12,11.54C9.64,9.35 6.5,8 3,8V19C6.5,19 9.64,20.35 12,22.54C14.36,20.35 17.5,19 21,19V8C17.5,8 14.36,9.35 12,11.54Z" /></svg>
+            </div>
+            <div class = "title-p">My Library</div>
+        </div>
+        <dialog>
+            <button autofocus aria-label="Close">&times;</button>
+            <form id = "myform">
+                <legend>Add New Book</legend>
+                <label for = "title">
+                    <div>Book Title</div>
+                    <input type = "text" id = "title" name = "title">
+                </label>
+                <label for = "author">
+                    <div>Author</div>
+                    <input type = "text" id = "author" name = "author">
+                </label>
+                <label for = "pages">
+                    <div>Number of Pages</div>
+                    <input type = "Number" id = "pages" name = "pages">
+                </label>
+                <label>
+                    <div>Read</div>
+                    <label class="switch" for = "read">
+                        <input type="checkbox" id = "read" name = "read">
+                        <span class="slider round"></span>
+                    </label>
+                </label>
+
+                <button type = "summit">Summit</button>
+            </form>
+        </dialog>
+        <button class = "new-book">&plus; Add New Book</button>
+    </div>
+    <div id = "container">
+
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
