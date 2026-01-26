@@ -168,7 +168,7 @@ input:checked + .slider:before {
 
 #container{
     display: grid;
-    grid-template-columns: repeat(6,1fr);
+    grid-template-columns: repeat(4,1fr);
     grid-template-rows: auto;
     gap: 20px;
     padding: 20px;
@@ -207,7 +207,56 @@ input:checked + .slider:before {
     color: rgb(195, 100, 20);
     padding: 10px 20px 10px 20px;
     align-self: start;
-    border-radius: 3px;
+    border-radius: 5px;
     font-size: 20px;
     font-weight: 600;
+    min-width: 100px;
+    text-align: center;
+}
+
+.book-read.read{
+    background-color: rgba(76, 175, 80, 0.15);
+    color: rgb(46, 125, 50);
+}
+
+.book-read.not-read{
+    background-color: rgba(244, 67, 54, 0.15);
+    color: rgb(198, 40, 40);
+}
+
+.book-button {
+    display: flex;
+    justify-content:space-around;
+}
+
+.remove-btn{
+    background-color: rgb(246, 154, 42);
+    border-radius: 5px;
+    border: 0;
+    font-size: 15px;
+    padding: 10px;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    min-width: 100px;
+}
+
+.toggle-read-btn{
+    background-color: rgb(246, 154, 42);
+    border-radius: 5px;
+    border: 0;
+    font-size: 15px;
+    padding: 10px;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    min-width: 100px;
+}
+
+.toggle-read-btn:hover{
+    background-color: rgb(226, 134, 22);
+}
+
+.remove-btn:hover{
+    background-color: rgb(226, 134, 22);
 }

@@ -9,6 +9,10 @@ function Book(name,author,pages,read) {
   this.pages = pages;
 };
 
+Book.prototype.toggleReadStatus = function(){
+    this.read = this.read === "on" ? "off" : "on";
+}
+
 function addBookToLibrary(name,author,pages,read) {
   // take params, create a book then store it in the array
     const newBook = new Book (name,author,pages,read);
@@ -21,6 +25,7 @@ function displayBook () {
     myLibrary.forEach(book => {
         const bookBox = document.createElement("div");
         bookBox.className = "book-box";
+        bookBox.dataset.bookId = book.id;
 
         const bookName = document.createElement("div");
         bookName.className = "book-name";
@@ -34,14 +39,54 @@ function displayBook () {
         const bookRead = document.createElement("div");
         bookRead.className = "book-read";
         if (book.read === "on") {
-            bookRead.innerText = "read";
+            bookRead.innerText = "Read";
+            bookRead.classList.add("read");
         }else{
-            bookRead.innerText = "unread";
+            bookRead.innerText = "Not Read";
+            bookRead.classList.add("not-read");
         };
+        
+        const bookButton = document.createElement("div");
+        const removeButton = document.createElement("button");
+        bookButton.className = "book-button";
+        removeButton.className = "remove-btn";
+        removeButton.innerText = "Remove";
+
+        const toggleReadButton = document.createElement("button");
+        toggleReadButton.className = "toggle-read-btn";
+        if (book.read === "on"){
+            toggleReadButton.innerText = "Not Read";
+        } else {
+            toggleReadButton.innerText = "Read";
+        }
+        
+
+        removeButton.addEventListener("click",(event)=>{
+            const bookId = event.target.closest('.book-box').dataset.bookId;
+            const bookIndex = myLibrary.findIndex(book => book.id === bookId);
+            if (bookIndex !== -1){
+                myLibrary.splice(bookIndex,1);
+            };
+            displayBook();
+        });
+
+        toggleReadButton.addEventListener("click", (event)=>{
+            const bookId = event.target.closest('.book-box').dataset.bookId;
+            const book = myLibrary.find(book => book.id === bookId);
+
+            if(book){
+                book.toggleReadStatus();
+            }
+            displayBook();
+        });
+
         bookBox.appendChild(bookName);
         bookBox.appendChild(bookAuthor);
         bookBox.appendChild(bookPages);
         bookBox.appendChild(bookRead);
+        bookButton.appendChild(removeButton);
+        bookButton.appendChild(toggleReadButton);
+        bookBox.appendChild(bookButton);
         container.appendChild(bookBox);
     });
 };
